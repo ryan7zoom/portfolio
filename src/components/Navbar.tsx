@@ -47,7 +47,7 @@ export function Navbar() {
   if (!mounted) return null;
 
   return (
-    <nav className="fixed top-0 w-full z-50 backdrop-blur-md border-b border-neutral-200/50 dark:border-neutral-800/50 bg-white/80 dark:bg-neutral-900/80">
+    <nav suppressHydrationWarning className="fixed top-0 w-full z-50 backdrop-blur-md border-b border-neutral-200/50 dark:border-neutral-800/50 bg-white/80 dark:bg-neutral-900/80">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Updated Brand Name */}
         <Link href="/" className="font-bold text-lg text-black dark:text-white">
@@ -55,7 +55,7 @@ export function Navbar() {
         </Link>
 
         <div className="hidden md:flex gap-8">
-          {["about", "projects", "blog", "contact"].map((item) => (
+          {["about", "projects", "findings", "blog", "contact"].map((item) => (
             <a
               key={item}
               href={`#${item}`}

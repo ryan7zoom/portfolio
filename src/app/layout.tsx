@@ -1,3 +1,4 @@
+import { ThemeProvider } from "@/components/ThemeProvider";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
 import "./globals.css";
@@ -19,11 +20,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                const theme = localStorage.getItem('theme') || 'light';
-                if (theme === 'dark') {
-                  document.documentElement.classList.add('dark');
+                const savedTheme = localStorage.getItem("theme");
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const theme = savedTheme || (prefersDark ? "dark" : "light");
+                if (theme === "dark") {
+                  document.documentElement.classList.add("dark");
                 } else {
-                  document.documentElement.classList.remove('dark');
+                  document.documentElement.classList.remove("dark");
                 }
               })();
             `,
@@ -31,8 +34,10 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning className="bg-white dark:bg-neutral-900 text-black dark:text-white transition-colors">
-        <Navbar />
-        {children}
+        <ThemeProvider>
+          <Navbar />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -41,6 +41,7 @@ export default function Projects() {
 
   return (
     <section 
+      suppressHydrationWarning
       id="projects" 
       ref={horizontalSectionRef} 
       className="overflow-hidden bg-neutral-900 h-screen"

@@ -80,3 +80,20 @@ export const SOCIAL_LINKS = [
     icon: "Linkedin",
   },
 ];
+
+export const RESEARCH_PAPERS = [
+  {
+    id: 1,
+    title: "The Life Cycle of a Character in a NumPy-Based Micro-Transformer",
+    description: "A lightweight, educational Decoder-only Transformer (GPT-style architecture) built from scratch using Python and NumPy.",
+    file: "/papers/transformer-lifecycle.pdf",
+    date: "2026",
+  },
+  {
+    id: 2,
+    title: "The Invisible Fingerprint: An Observational Study on Bypassing Gemini’s SynthID",
+    description: "A study demonstrating vulnerabilities and fragility in Google's SynthID watermarking verification system.",
+    file: "/papers/synthid-verification.pdf",
+    date: "2026",
+  },
+];
