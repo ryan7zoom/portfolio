@@ -1,99 +1,150 @@
-export const PROJECTS = [
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
+export type FeaturedProject = {
+  id: string;
+  kicker: string;
+  title: string;
+  stat: string;
+  statLabel: string;
+  blurb: string;
+  image: string;
+  imageAlt: string;
+  tags: string[];
+  links: ProjectLink[];
+};
+
+export const FEATURED_PROJECTS: FeaturedProject[] = [
+  {
+    id: "missing-view",
+    kicker: "02 / Multimodal ML",
+    title: "Missing-View Benchmark",
+    stat: "71.4%",
+    statLabel: "accuracy at 50% missing. Early fusion reached 61.3%.",
+    blurb:
+      "I split Fashion-MNIST into two views and compared early, late and intermediate fusion as one view disappeared. Each result is the mean of three seeds.",
+    image: "/images/missing-view.png",
+    imageAlt:
+      "Line chart of accuracy against missing-view rate for early, late and intermediate fusion.",
+    tags: ["PyTorch", "NumPy", "Fashion-MNIST"],
+    links: [
+      {
+        label: "Code and results",
+        href: "https://github.com/ryan7zoom/missing-modality-fusion",
+      },
+    ],
+  },
+  {
+    id: "localblock",
+    kicker: "03 / Android",
+    title: "LocalBlock",
+    stat: "30m to 5h",
+    statLabel: "focus sessions, with a strict mode that locks the controls.",
+    blurb:
+      "An Android app blocker I built for myself. It blocks apps on a timer, silences their notifications and logs local usage. Everything stays on the phone.",
+    image: "/images/localblock.png",
+    imageAlt:
+      "LocalBlock cover with the app icon, a strict mode timer and its duration choices.",
+    tags: ["Kotlin", "Android", "Accessibility service"],
+    links: [
+      {
+        label: "Code",
+        href: "https://github.com/ryan7zoom/LocalBlock",
+      },
+    ],
+  },
+  {
+    id: "oraclepitch",
+    kicker: "04 / Football forecasting",
+    title: "OraclePitch",
+    stat: "12,000",
+    statLabel: "simulated matches per fixture",
+    blurb:
+      "A daily prediction system for six leagues. It writes picks before kickoff, grades them afterwards and backtests against past seasons.",
+    image: "/images/oraclepitch.png",
+    imageAlt:
+      "Screenshot of the OraclePitch dashboard with the update time, trends, parlays and a live record.",
+    tags: ["Python", "Monte Carlo", "GitHub Actions"],
+    links: [
+      {
+        label: "Live dashboard",
+        href: "https://ryan7zoom.github.io/oraclepitchv2/",
+      },
+      {
+        label: "Code",
+        href: "https://github.com/ryan7zoom/oraclepitchv2",
+      },
+    ],
+  },
+];
+
+export const MORE_PROJECTS = [
+  {
+    name: "NBA Props",
+    note: "Player points, rebounds and assists probabilities.",
+    href: "https://github.com/ryan7zoom/nbaprops",
+  },
+  {
+    name: "Fluid Navigation Gestures",
+    note: "Android 16 community revamp.",
+    href: "https://github.com/ryan7zoom/fluid-navigation-gestures-revamp",
+  },
+  {
+    name: "Posture Police",
+    note: "A small Chrome reminder for posture and water.",
+    href: "https://github.com/ryan7zoom/posture-police-chrome-extension",
+  },
+  {
+    name: "WNBA Predictions",
+    note: "A daily probability dashboard for WNBA props.",
+    href: "https://github.com/ryan7zoom/wnba-predictions",
+  },
+];
+
+export type ResearchPaper = {
+  id: number;
+  year: string;
+  title: string;
+  description: string;
+  file: string;
+  code: string;
+};
+
+export const RESEARCH_PAPERS: ResearchPaper[] = [
   {
     id: 1,
-    title: "CourtMetrics",
-    description: "NBA scouting and analytics tool designed to track and visualize player performance trends.",
-    image: "/images/courtmetrics.png",
-    github: "https://github.com/ryan7zoom/court-metrics",
-    tech: ["Python", "Pandas", "NBA_API"],
+    year: "2026",
+    title: "Can a Small Open LLM Keep a Secret?",
+    description:
+      "The full write-up behind the experiment above: 24 prompts, four conditions, raw replies, figures and code.",
+    file: "/papers/small-llm-secret-study.pdf",
+    code: "https://github.com/ryan7zoom/small-llm-secret-study",
   },
   {
     id: 2,
-    title: "Micro-Transformer",
-    description: "A lightweight, educational Decoder-only Transformer (GPT-style architecture) built from scratch.",
-    image: "/images/transformer.png",
-    github: "https://github.com/ryan7zoom/micro-transformer",
-    tech: ["Python", "NumPy"],
+    year: "2026",
+    title: "The Invisible Fingerprint: An Observational Study on Bypassing Gemini's SynthID",
+    description:
+      "A black-box look at whether Google's SynthID image watermark survives common handling, from social-media recompression to a phone screenshot.",
+    file: "/papers/synthid-verification.pdf",
+    code: "https://github.com/ryan7zoom/synthid-watermark",
   },
   {
     id: 3,
-    title: "Pixel Player",
-    description: "A modern music player with material design.",
-    image: "/images/pixelplayer.jpg",
-    github: "https://github.com/ryan7zoom/PixelPlayer",
-    tech: ["Kotlin", "Jetpack Compose"],
-  },
-  {
-    id: 4,
-    title: "Posture Police",
-    description: "A Chrome extension that reminds you to fix your posture randomly every 30–60 minutes and drink water every 2 hours.",
-    image: "/images/posturepolice.png",
-    github: "https://github.com/ryan7zoom/posture-police-chrome-extension",
-    tech: ["JavaScript"],
-  },
-  {
-    id: 5,
-    title: "Web Scraper",
-    description: "A Node.js project that shows how to scrape any content from any website and send it to a Telegram bot.",
-    image: "/images/scraper.png",
-    github: "https://github.com/ryan7zoom/scraper",
-    tech: ["JavaScript"],
-  },
-  {
-    id: 6,
-    title: "Football Simulator",
-    description: "A realistic football simulator engine that serves as an excellent prediction model.",
-    image: "/images/matchsim.png",
-    github: "https://github.com/ryan7zoom/football-match-simulator",
-    tech: ["JavaScript"],
-  },
-];
-
-export const TECH_STACK = [
-  { name: "React", icon: "react" },
-  { name: "Next.js", icon: "nextdotjs" },
-  { name: "TypeScript", icon: "typescript" },
-  { name: "Tailwind CSS", icon: "tailwindcss" },
-  { name: "JavaScript", icon: "javascript" },
-  { name: "Node.js", icon: "nodedotjs" },
-  { name: "PostgreSQL", icon: "postgresql" },
-  { name: "MongoDB", icon: "mongodb" },
-  { name: "Git", icon: "git" },
-  { name: "Python", icon: "python" },
-  { name: "NumPy", icon: "numpy" },
-  { name: "Docker", icon: "docker" },
-  { name: "Vercel", icon: "vercel" },
-  { name: "Firebase", icon: "firebase" },
-  { name: "Prisma", icon: "prisma" },
-  { name: "Stripe", icon: "stripe" },
-];
-
-export const SOCIAL_LINKS = [
-  {
-    name: "GitHub",
-    url: "https://github.com/ryan7zoom",
-    icon: "Github",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/yeasin-ryan/",
-    icon: "Linkedin",
-  },
-];
-
-export const RESEARCH_PAPERS = [
-  {
-    id: 1,
+    year: "2026",
     title: "The Life Cycle of a Character in a NumPy-Based Micro-Transformer",
-    description: "A lightweight, educational Decoder-only Transformer (GPT-style architecture) built from scratch using Python and NumPy.",
+    description:
+      "A walk through a tiny GPT-style model in NumPy: character embeddings, self-attention, backpropagation and training.",
     file: "/papers/transformer-lifecycle.pdf",
-    date: "2026",
-  },
-  {
-    id: 2,
-    title: "The Invisible Fingerprint: An Observational Study on Bypassing Gemini’s SynthID",
-    description: "A study demonstrating vulnerabilities and fragility in Google's SynthID watermarking verification system.",
-    file: "/papers/synthid-verification.pdf",
-    date: "2026",
+    code: "https://github.com/ryan7zoom/micro-transformer",
   },
 ];
+
+export const LINKS = {
+  github: "https://github.com/ryan7zoom",
+  linkedin: "https://www.linkedin.com/in/yeasin-ryan/",
+  email: "yeasinryan008@gmail.com",
+  cv: "/Yeasin_Mehadhi_CV.pdf",
+};

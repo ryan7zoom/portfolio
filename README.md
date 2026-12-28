@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yeasin Mehadhi portfolio
 
-## Getting Started
+Source code for [yeasinm.vercel.app](https://yeasinm.vercel.app).
 
-First, run the development server:
+A small research-focused portfolio. It brings together one interactive result from an LLM security experiment, three selected projects with real charts or screenshots, a list of PDF reports, and contact links.
+
+![Portfolio preview](public/og.png)
+
+## What is on the site
+
+- **Can a small open LLM keep a secret?** An interactive summary of 24 prompts under four conditions: baseline, stronger system instruction, output filter and both. Uses the saved experiment data.
+- **Missing-View Benchmark**: a chart drawn from the original three-seed results.
+- **LocalBlock**: an Android app blocker with a strict mode timer.
+- **OraclePitch**: a live football forecasting dashboard.
+- **Reports and notes**: PDF writeups for the LLM security experiment, the SynthID watermark study and the NumPy micro-transformer.
+- **About and contact**: links to GitHub, LinkedIn, email and the current CV.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+Project names, links, descriptions and report entries live in [`src/lib/constants.ts`](src/lib/constants.ts). Page section text is in [`src/app/page.tsx`](src/app/page.tsx). The interactive experiment is in [`src/components/SecretLab.tsx`](src/components/SecretLab.tsx).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The image files in `public/images` were built from the project results and screenshots. The PDFs in `public/papers` are the original reports. The CV is in `public/Yeasin_Mehadhi_CV.pdf`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
 
-## Deploy on Vercel
+- Next.js 16 and React 19
+- TypeScript
+- Plain CSS with custom properties
+- `lucide-react` icons
+- Deployed on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Accessibility and motion
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The page uses semantic headings, alt text and focus styles. The only animation beyond a short page-load rise is the optional result selector. `prefers-reduced-motion` turns animations and smooth scrolling off.

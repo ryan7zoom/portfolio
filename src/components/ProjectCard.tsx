@@ -1,57 +1,48 @@
-"use client";
-
-import { useState, useEffect } from "react";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import type { FeaturedProject } from "@/lib/constants";
 
-export default function ProjectCard({
-  title,
-  description,
-  image,
-  github,
-}: any) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
+export default function ProjectCard({ project }: { project: FeaturedProject }) {
   return (
-    <a
-      href={github}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="project-card block flex-shrink-0 w-[380px] h-[420px] bg-neutral-800/40 backdrop-blur-xl border border-white/10 rounded-[2rem] overflow-hidden transition-all duration-300 hover:scale-[1.02] group"
-    >
-      <div className="relative w-full h-[240px] p-3">
-        <div suppressHydrationWarning className="relative w-full h-full rounded-[1.5rem] overflow-hidden bg-neutral-900">
-          {mounted && (
-            <Image
-              src={image}
-              alt={title}
-              fill
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              suppressHydrationWarning
-            />
-          )}
-        </div>
+    <article className="project">
+      <div className="project-media">
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(max-width: 760px) 100vw, (max-width: 1060px) 50vw, 370px"
+          className="project-image"
+        />
       </div>
 
-      <div className="px-7 pt-2 flex flex-col h-[180px]">
-        <div className="flex justify-between items-center mb-1">
-          <h3 className="text-xl font-bold text-white tracking-tight">{title}</h3>
-          <span className="text-neutral-500 group-hover:text-white transition-colors text-xs">↗</span>
-        </div>
-        
-        <p className="text-xs text-neutral-400 line-clamp-2 mb-4 leading-relaxed">
-          {description}
+      <div className="project-body">
+        <p className="card-kicker">{project.kicker}</p>
+        <h3>{project.title}</h3>
+
+        <p className="project-stat">
+          <strong>{project.stat}</strong>
+          <span>{project.statLabel}</span>
         </p>
-        
-        <div className="mt-auto pb-6">
-          <span className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest group-hover:text-blue-400 transition-colors">
-            View on GitHub
+
+        <p className="project-desc">{project.blurb}</p>
+
+        <div className="project-foot">
+          <span className="project-tags">{project.tags.join(" / ")}</span>
+          <span className="project-links">
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {link.label}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            ))}
           </span>
         </div>
       </div>
-    </a>
+    </article>
   );
 }
