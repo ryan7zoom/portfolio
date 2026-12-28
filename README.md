@@ -1,4 +1,4 @@
-# Yeasin Mehadhi portfolio
+# Yeasin Ryan portfolio
 
 Source code for [yeasinm.vercel.app](https://yeasinm.vercel.app).
 

@@ -248,7 +248,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="wrap footer-inner">
-          <span>© 2026 Yeasin Mehadhi</span>
+          <span>© 2026 Yeasin Ryan</span>
           <span>
             Built with Next.js.{" "}
             <a

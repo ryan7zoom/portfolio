@@ -12,8 +12,8 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <div className="wrap nav">
-        <a className="brand" href="#top" aria-label="Yeasin Mehadhi, back to top">
-          Yeasin Mehadhi
+        <a className="brand" href="#top" aria-label="Yeasin Ryan, back to top">
+          Yeasin Ryan
         </a>
 
         <nav className="nav-links" aria-label="Section links">

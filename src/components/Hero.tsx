@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="wrap">
-        <p className="eyebrow">Yeasin Mehadhi / machine learning and security</p>
+        <p className="eyebrow">Yeasin Ryan / machine learning and security</p>
         <h1>I build small ML systems and test where they break.</h1>
         <p className="hero-lede">
           My recent projects look at secret-keeping in small language models,
